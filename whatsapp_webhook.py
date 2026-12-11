@@ -44,7 +44,7 @@ def reply_text(to: str, text: str) -> None:
         "messaging_product": "whatsapp", "to": to, "type": "text", "text": {"body": text}
     }, timeout=15)
     if not response.ok:
-        print("WHATSAPP_SEND_ERROR:", response.status_code, response.text)
+        print("WHATSAPP_SEND_ERROR:", response.status_code, response.text, flush=True)
     response.raise_for_status()
 
 
