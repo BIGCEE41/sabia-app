@@ -43,6 +43,8 @@ def reply_text(to: str, text: str) -> None:
     response = requests.post(url, headers={"Authorization": f"Bearer {ACCESS_TOKEN}"}, json={
         "messaging_product": "whatsapp", "to": to, "type": "text", "text": {"body": text}
     }, timeout=15)
+    if not response.ok:
+        print("WHATSAPP_SEND_ERROR:", response.status_code, response.text)
     response.raise_for_status()
 
 
